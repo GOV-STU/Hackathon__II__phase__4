@@ -1,0 +1,30 @@
+{{- if .Values.frontend.replicaCount }}
+---
+# Frontend ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "todo-chat-bot.fullname" . }}-frontend-config
+  labels:
+    {{- include "todo-chat-bot.labels" . | nindent 4 }}
+    app: todo-frontend
+data:
+  NEXT_PUBLIC_API_URL: "http://{{ include "todo-chat-bot.fullname" . }}-backend-service:{{ .Values.backend.service.port }}"
+  NEXT_PUBLIC_BASE_URL: "http://{{ include "todo-chat-bot.fullname" . }}-frontend-service:{{ .Values.frontend.service.port }}"
+{{- end }}
+
+{{- if .Values.backend.replicaCount }}
+---
+# Backend ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "todo-chat-bot.fullname" . }}-backend-config
+  labels:
+    {{- include "todo-chat-bot.labels" . | nindent 4 }}
+    app: todo-backend
+data:
+  BETTER_AUTH_URL: "http://{{ include "todo-chat-bot.fullname" . }}-frontend-service:{{ .Values.frontend.service.port }}"
+  DATABASE_URL: "sqlite:///./todo_app.db"
+  API_PORT: "{{ .Values.backend.service.port }}"
+{{- end }}

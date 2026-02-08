@@ -1,0 +1,39 @@
+{{- if .Values.frontend.replicaCount }}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "todo-chat-bot.fullname" . }}-frontend-test-connection"
+  labels:
+    {{- include "todo-chat-bot.labels" . | nindent 4 }}
+    app: todo-frontend
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "todo-chat-bot.fullname" . }}-frontend-service:{{ .Values.frontend.service.port }}']
+  restartPolicy: Never
+{{- end }}
+
+{{- if .Values.backend.replicaCount }}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "todo-chat-bot.fullname" . }}-backend-test-connection"
+  labels:
+    {{- include "todo-chat-bot.labels" . | nindent 4 }}
+    app: todo-backend
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "todo-chat-bot.fullname" . }}-backend-service:{{ .Values.backend.service.port }}']
+  restartPolicy: Never
+{{- end }}

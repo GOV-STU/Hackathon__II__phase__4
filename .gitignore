@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Builds
+dist/
+build/
+*.min.js
+*.min.css
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Large files
+*.tar
+*.zip
+*.rar
+*.7z
+*.dmg
+*.iso
+*.exe
+*.dll
+*.so
+*.bin
+*.out
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Large SST files
+*.sst
+
+# Large binary files
+next-swc.*
+*.node
+
+# Specific large files mentioned
+todo-backend.tar
+todo-frontend.tar
+*.sos
